@@ -1,0 +1,88 @@
+=================================
+RADYO FM 98.4 - SİSTEM BİLGİSİ
+=================================
+Versiyon: 2.7.█████ [CORRUPTED]
+Durum: [VERİ BOZUK]
+Son Güncelleme: 23/08/2017 14:33:21
+
+[HATA: DOSYA HASARLI]
+
+═════════════════════════════════
+SUNUCU BİLGİLERİ
+═════════════════════════════════
+- Ana Sunucu: 192.168.1.98 [ÇEVRİMDIŞI]
+- Yedek Sunucu: DESTROYED_BY_DARKFM
+- CDN: Cloudflare [ÖDEME YAPILMADI]
+- Domain: 11.03.2032 tarihinde sona erecek
+- SSL: Expired
+
+═════════════════════════════════
+PERSONEL LİSTESİ
+═════════════════════════════════
+1. DJ_Rüzgar
+   - Katılım: 01.01.2009
+   - Son Görülme: 13.03.2013 03:33:00
+   - Durum: [KAYIP]
+   - Not: "DarkFM saldırısında kayboldu"
+
+2. NightOwl
+   - Katılım: 01.01.2009  
+   - Ayrılış: 15.06.2014
+   - Durum: [İSTİFA]
+   - Son Mesaj: "Echo her şeyi mahvetti"
+
+3. Echo_Admin
+   - Katılım: 01.01.2009
+   - Son Giriş: 23.08.2017
+   - Durum: [SİTE SAHİBİ]
+   - Not: "Param bitti, özür dilerim"
+
+4. ModeratorKemal [BANNED]
+5. DJ_Cosmic [BANNED]  
+6. TechSupport_Ali [BANNED]
+7. [2841 KULLANICI DAHA BANLANDI]
+
+═════════════════════════════════
+SALDIRI LOGLARI
+═════════════════════════════════
+[2013.03.13 03:30:00] DDoS Attack Started
+[2013.03.13 03:31:15] Firewall Bypassed
+[2013.03.13 03:32:30] Database Corrupted
+[2013.03.13 03:33:00] TOTAL SYSTEM FAILURE
+[2013.03.13 03:33:01] DJ_Rüzgar disconnected
+[2013.03.13 03:33:02] 1337 users kicked
+[2013.03.14 09:00:00] Partial recovery
+[2013.03.14 09:00:01] DarkFM: "You lose"
+
+[2016.09.13 02:15:33] Forum hacked
+[2016.09.13 02:16:00] User table downloaded
+[2016.09.13 02:16:45] Passwords decrypted
+[2016.09.13 02:17:00] Data published on dark web
+[2016.09.13 02:17:30] HackerGroup_31: "For Rüzgar"
+
+═════════════════════════════════
+MALİ DURUM
+═════════════════════════════════
+Aylık Sunucu Ücreti: $299
+Son Ödeme: Mayıs 2017
+Borç: $897
+Reklam Geliri: $0 (Tüm reklamverenler çekildi)
+Bağış: $0 (Kimse bağış yapmıyor)
+
+Echo'nun Notu: "Tüm parayı harcadım. 
+Artık ödeyemiyorum. Site kapanacak."
+
+═════════════════════════════════
+GİZLİ NOTLAR
+═════════════════════════════════
+// Rüzgar: "Eğer bunu okuyorsan, 11.03.2032'yi bekle"
+// NightOwl: "DarkFM'in sahibi aslında..."
+// Echo: "Keşke hiç başlamasaydık"
+// ???: "Ben hala buradayım"
+
+[VERİ SONU]
+
+--- SYSTEM WILL SHUTDOWN IN NaN DAYS ---
+--- BACKUP FAILED: No space left ---
+--- CRITICAL ERROR: Reality breach detected ---
+--- 03:33 ---

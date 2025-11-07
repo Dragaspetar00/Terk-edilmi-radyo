@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hakkımızda - Radyo FM 98.4</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .hidden-member {
+            opacity: 0.3;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            animation: pulse-subtle 3s infinite;
+        }
+        
+        .hidden-member:hover {
+            opacity: 0.8;
+            background: rgba(74, 107, 138, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .hidden-member .click-hint {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 11px;
+            color: #4a6b8a;
+            opacity: 0;
+            transition: opacity 0.3s;
+            animation: blink 1s infinite;
+        }
+        
+        .hidden-member:hover .click-hint {
+            opacity: 1;
+        }
+        
+        @keyframes pulse-subtle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 0.5; }
+        }
+        
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body class="about-page">
+    <div class="noise-overlay"></div>
+    
+    <header class="broken-header">
+        <nav class="glitched-nav">
+            <a href="index.html">← Ana Sayfa</a>
+            <span class="nav-title">TARİHÇE</span>
+        </nav>
+    </header>
+
+    <main class="about-container">
+        <h1 class="glitch" data-text="Bizim Hikayemiz">Bizim Hikayemiz</h1>
+        
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="year">2009</span>
+                <h3>Kuruluş</h3>
+                <p>DJ_Rüzgar, NightOwl ve Echo tarafından kuruldu. İlk gün 12 dinleyici...</p>
+            </div>
+
+            <div class="timeline-item golden">
+                <span class="year">2011</span>
+                <h3>Altın Çağ</h3>
+                <p>5000+ aktif dinleyici. 24/7 yayın. En mutlu günlerimiz.</p>
+            </div>
+
+            <div class="timeline-item corrupted">
+                <span class="year">2013</span>
+                <h3 style="color: red;">SAVAŞ BAŞLADI</h3>
+                <p>DarkFM saldırıları başladı. 13 Mart - Büyük Çöküş. 
+                <span class="glitched-text">S̸i̷t̶e̵ ̸4̷8̶ ̵s̸a̶a̴t̷ ̶k̷a̴p̸a̴l̶ı̵</span></p>
+                <div class="attack-log">
+                    <code>
+                    [03:33:00] DDoS Attack detected<br>
+                    [03:33:12] Server overload<br>
+                    [03:33:45] Database corrupted<br>
+                    [03:34:01] SYSTEM FAILURE
+                    </code>
+                </div>
+            </div>
+
+            <div class="timeline-item dark">
+                <span class="year">2014</span>
+                <h3>Karanlık Dönem</h3>
+                <p>Echo yönetimi ele geçirdi. Reklam bombardımanı. NightOwl istifa etti.</p>
+                <blockquote>
+                    "Echo bizi sattı. Her şey para oldu." - NightOwl
+                </blockquote>
+            </div>
+
+            <div class="timeline-item hacked">
+                <span class="year">2016</span>
+                <h3>Hack Skandalı</h3>
+                <p>Forum hacklendi. 10.000+ kullanıcı verisi sızdırıldı. Moderatör isyanı.</p>
+                <div class="leaked-data">
+                    [VERİ SIZINTISI]<br>
+                    users.sql - 2.3MB<br>
+                    passwords.txt - 156KB<br>
+                    private_messages.db - [SİLİNDİ]
+                </div>
+            </div>
+
+            <div class="timeline-item final">
+                <span class="year">2017</span>
+                <h3>SON</h3>
+                <p>Echo: "Param bitti. Sunucular kapanıyor. Elveda."</p>
+                <p>23 Ağustos 2017 - Son yayın.</p>
+            </div>
+
+            <div class="timeline-item mystery">
+                <span class="year">2025-?</span>
+                <h3>???</h3>
+                <p class="glitch" data-text="Kimse bilmiyor">Kimse bilmiyor</p>
+                <p style="opacity: 0.3;">Gece 03:33'te site kendiliğinden açılıyor...</p>
+            </div>
+        </div>
+
+        <div class="staff-section">
+            <h2>Eski Ekip</h2>
+            <div class="staff-list">
+                <div class="staff-member">
+                    <span class="name">DJ_Rüzgar</span>
+                    <span class="status">[KAYIP]</span>
+                    <span class="last-seen">Son görülme: 13/03/2013</span>
+                </div>
+                <div class="staff-member">
+                    <span class="name">NightOwl</span>
+                    <span class="status">[İSTİFA]</span>
+                    <span class="last-seen">Sebep: Yönetim anlaşmazlığı</span>
+                </div>
+                <div class="staff-member corrupted">
+                    <span class="name">Echo</span>
+                    <span class="status">[HAİN]</span>
+                    <span class="last-seen">Her şeyi o yıktı.</span>
+                </div>
+                
+                <!-- Hidden Witness - Now links to chat page -->
+                <!-- Hidden Witness - Murat -->
+<div class="staff-member hidden-member" onclick="window.location.href='murat-chat.html'">
+    <span class="name" style="color: #4a6b8a;">TechAdmin_Murat</span>
+    <span class="status" style="color: #00ff00;">[ÇEVRİMİÇİ]</span>
+    <span class="last-seen">Her şeyi gördüm, her şeyi biliyorum...</span>
+    <span class="click-hint">💬 Konuşmak için tıkla</span>
+</div>
+        </div>
+
+        <div class="enemy-section">
+            <h2 style="color: red;">DÜŞMANLAR</h2>
+            <div class="enemy-list">
+                <div class="enemy">
+                    <strong>DarkFM</strong> - Rakip radyo. DDoS saldırıları düzenledi.
+                </div>
+                <div class="enemy">
+                    <strong>HackerGroup_31</strong> - Forum'u hackledi, verileri sızdırdı.
+                </div>
+                <div class="enemy">
+                    <strong>Echo_Admin</strong> - Eski dost, şimdi hain.
+                </div>
+            </div>
+        </div>
+    </main>
+    <div class="staff-member hidden-member" onclick="window.location.href='group-chat.html'">
+    <span class="name" style="color: #4a6b8a;">💬 Gizli Sohbet Odası</span>
+    <span class="status" style="color: #00ff00;">[AKTİF]</span>
+    <span class="last-seen">Gerçekleri aramak için tıkla...</span>
+    <span class="click-hint">🔓 Şifreli kanala bağlan</span>
+</div>
+
+    <script>
+        function connectToWitness() {
+            // Show connecting animation
+            const overlay = document.createElement('div');
+            overlay.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.95);
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                z-index: 10000;
+                color: #4a6b8a;
+                font-family: monospace;
+            `;
+            
+            overlay.innerHTML = `
+                <div style="text-align: center;">
+                    <div style="font-size: 24px; margin-bottom: 20px;">Bağlantı kuruluyor...</div>
+                    <div style="font-size: 14px; color: #00ff00;">
+                        Şifreli bağlantı başlatılıyor...<br>
+                        TechAdmin_Murat ile bağlantı sağlanıyor...<br>
+                        <span id="loadingDots">...</span>
+                    </div>
+                    <div style="margin-top: 20px; font-size: 12px; color: #666;">
+                        IP: 78.173.**.** | Encrypted: AES-256
+                    </div>
+                </div>
+            `;
+            
+            document.body.appendChild(overlay);
+            
+            // Animate dots
+            let dots = 0;
+            const dotsInterval = setInterval(() => {
+                dots = (dots + 1) % 4;
+                document.getElementById('loadingDots').textContent = '.'.repeat(dots || 1);
+            }, 300);
+            
+            // Redirect after 2 seconds
+            setTimeout(() => {
+                clearInterval(dotsInterval);
+                window.location.href = 'chat.html';
+            }, 2000);
+        }
+        
+        // Subtle glitch effect on hidden member
+        setInterval(() => {
+            if (Math.random() > 0.95) {
+                const witness = document.querySelector('.hidden-member .name');
+                witness.style.animation = 'glitch 0.3s';
+                setTimeout(() => {
+                    witness.style.animation = '';
+                }, 300);
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

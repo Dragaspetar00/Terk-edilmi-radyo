@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[FORUM SİLİNDİ]</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: repeating-linear-gradient(
+                0deg,
+                #000,
+                #000 2px,
+                #111 2px,
+                #111 4px
+            );
+        }
+        
+        .deleted-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .deletion-notice {
+            background: rgba(255, 0, 0, 0.1);
+            border: 2px solid red;
+            padding: 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+        
+        .deletion-title {
+            font-size: 48px;
+            color: red;
+            margin-bottom: 20px;
+            animation: blink 2s infinite;
+        }
+        
+        .deletion-info {
+            color: #e8e6e3;
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+        
+        .forum-stats {
+            background: rgba(0, 0, 0, 0.5);
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 3px solid #8b4513;
+        }
+        
+        .leaked-messages {
+            text-align: left;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px dashed #0f0;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0f0;
+        }
+        
+        .hacker-signature {
+            margin-top: 30px;
+            color: #00ff00;
+            font-family: monospace;
+            animation: type 3s steps(40, end);
+        }
+        
+        @keyframes type {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+        
+        @keyframes blink {
+            0%, 50%, 100% { opacity: 1; }
+            25%, 75% { opacity: 0.3; }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay"></div>
+    
+    <div class="deleted-container">
+        <div class="deletion-notice">
+            <h1 class="deletion-title">FORUM SİLİNDİ</h1>
+            
+            <div class="deletion-info">
+                <p><strong>Silme Tarihi:</strong> 13 Eylül 2016</p>
+                <p><strong>Sebep:</strong> Güvenlik ihlali - Veri sızıntısı</p>
+                <p><strong>Sorumlu:</strong> HackerGroup_31</p>
+            </div>
+            
+            <div class="forum-stats">
+                <h3 style="color: #8b4513;">Forum İstatistikleri (Silinmeden Önce)</h3>
+                <p>Toplam Üye: 12,847</p>
+                <p>Toplam Konu: 45,239</p>
+                <p>Toplam Mesaj: 523,491</p>
+                <p>Aktif Moderatör: 0 (Hepsi istifa etti)</p>
+            </div>
+            
+            <div class="leaked-messages">
+                <strong>[SIZDIRILMIŞ MESAJLAR - 2016/09/13]</strong><br><br>
+                
+                > Echo_Admin: "Reklam geliri düşüyor, ne yapacağız?"<br>
+                > ModeratorKemal: "Belki de reklamları azaltmalıyız"<br>
+                > Echo_Admin: "Sus ve işini yap"<br>
+                > NightOwl: "Bu böyle gitmez Echo"<br>
+                > Echo_Admin: "Sen zaten kovuldun"<br>
+                > DJ_Rüzgar: "Bu bizim radyomuzdu..."<br>
+                > [BAĞLANTI KESİLDİ]<br><br>
+                
+                <span style="color: yellow;">[10,000+ kullanıcı verisi dark web'de satıldı]</span>
+            </div>
+            
+            <div class="hacker-signature">
+                HackerGroup_31 was here<br>
+                "Echo deserved this"<br>
+                #JusticeForDJRuzgar
+            </div>
+            
+            <div style="margin-top: 30px;">
+                <a href="index.html" style="color: #8b4513; text-decoration: none; border: 1px solid #8b4513; padding: 10px 20px;">
+                    ← Ana Sayfaya Dön
+                </a>
+            </div>
+        </div>
+        
+        <!-- Hidden remnants -->
+        <div style="display: none;">
+            <!-- 
+            Backup database location: /deleted/forum_backup_2016.sql
+            Admin passwords leaked: echo123, nightowl456, ruzgar789
+            Private messages: 234,521 messages exposed
+            Credit card info: [REDACTED BY FBI]
+            -->
+        </div>
+    </div>
+</body>
+</html>

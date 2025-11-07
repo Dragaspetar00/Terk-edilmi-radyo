@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Backup - Eylül 2016</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e8e6e3;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .backup-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .backup-header {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+            border-left: 4px solid #00ff00;
+        }
+
+        .backup-title {
+            color: #00ff00;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .backup-info {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .file-list {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+
+        .file-item {
+            padding: 10px;
+            border-bottom: 1px solid #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .file-name {
+            color: #4a6b8a;
+        }
+
+        .file-size {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .terminal-section {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #00ff00;
+        }
+
+        .terminal-title {
+            color: #00ff00;
+            font-size: 12px;
+            margin-bottom: 15px;
+        }
+
+        .terminal-line {
+            color: #0f0;
+            font-size: 12px;
+            margin: 5px 0;
+            line-height: 1.6;
+        }
+
+        .terminal-comment {
+            color: #666;
+            font-style: italic;
+        }
+
+        .evidence-box {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px dashed #00ff00;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .evidence-title {
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .screenshot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 15px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .screenshot-btn:hover {
+            background: linear-gradient(135deg, #00cc00, #00ff00);
+            transform: translateY(-2px);
+        }
+
+        .flash-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flash-effect.active {
+            animation: flash 0.5s;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 30% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-effect" id="flashEffect"></div>
+
+    <div class="backup-container">
+        <div class="backup-header">
+            <div class="backup-title">💾 Forum Database Backup</div>
+            <div class="backup-info">
+                Tarih: 12 Eylül 2016 • Boyut: 2.3 GB • Durum: Arşivlendi
+            </div>
+        </div>
+
+        <div style="background: rgba(255, 165, 0, 0.1); border: 1px solid orange; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <strong style="color: orange;">ℹ️ BİLGİ:</strong> 
+            Bu backup 13 Eylül 2016 tarihindeki güvenlik ihlalinden 1 gün önce alınmıştır.
+        </div>
+
+        <div class="file-list">
+            <div style="color: #00ff00; font-weight: bold; margin-bottom: 15px; font-size: 12px;">
+                📁 BACKUP İÇERİĞİ
+            </div>
+            
+            <div class="file-item">
+                <span class="file-name">forum_database.sql</span>
+                <span class="file-size">1.8 GB</span>
+            </div>
+            <div class="file-item">
+                <span class="file-name">users_table.sql</span>
+                <span class="file-size">234 MB</span>
+            </div>
+            <div class="file-item">
+                <span class="file-name">messages_table.sql</span>
+                <span class="file-size">156 MB</span>
+            </div>
+            <div class="file-item">
+                <span class="file-name">attachments/</span>
+                <span class="file-size">89 MB</span>
+            </div>
+            <div class="file-item">
+                <span class="file-name" style="color: red;">DELETED_by_Echo.sql</span>
+                <span class="file-size" style="color: red;">12 MB</span>
+            </div>
+        </div>
+
+        <!-- GİZLİ KANIT -->
+        <div class="evidence-box">
+            <div class="evidence-title">🔒 MURAT'IN GİZLİ KAYDI</div>
+            <div style="color: #0f0; font-size: 12px; line-height: 1.8;">
+                Echo'nun bilgisayarına kurduğum keylogger'dan elde edilen veriler:<br><br>
+                
+                <div class="terminal-section">
+                    <div class="terminal-title">📟 TERMINAL GEÇMİŞİ (Echo'nun bilgisayarı)</div>
+                    
+                    <div class="terminal-line">echo@laptop:~$ ssh root@forum.radyofm.com</div>
+                    <div class="terminal-line">root@forum:~# mysql -u root -p</div>
+                    <div class="terminal-line">mysql> SELECT * FROM users LIMIT 5;</div>
+                    <div class="terminal-line">mysql> <span style="color: yellow;">SELECT username,email,password FROM users;</span></div>
+                    <div class="terminal-line">mysql> exit</div>
+                    <div class="terminal-line">&nbsp;</div>
+                    <div class="terminal-line">root@forum:~# mysqldump radyo_db > backup.sql</div>
+                    <div class="terminal-line">root@forum:~# <span style="color: red;">scp backup.sql onion@darkmarket.onion:/sale/</span></div>
+                    <div class="terminal-line">root@forum:~# <span style="color: red;">echo "HackerGroup_31 was here" > index.html</span></div>
+                    <div class="terminal-line">root@forum:~# rm -rf /var/log/mysql/*</div>
+                    <div class="terminal-line">root@forum:~# <span style="color: yellow;">echo "10,247 users - $75,000" > /tmp/sold.txt</span></div>
+                    <div class="terminal-line">&nbsp;</div>
+                    <div class="terminal-comment"># Echo'nun sildiği not dosyası (kurtardım):</div>
+                    <div class="terminal-line" style="color: #ff6b6b;">
+                        # "HackerGroup_31 was here" yazacağım.<br>
+                        # Suçu onlara atarlar. Kimse anlamaz.<br>
+                        # 75K banka hesabıma yattı.<br>
+                        # Kumar borcumu kapatır.
+                    </div>
+                    <div class="terminal-line">&nbsp;</div>
+                    <div class="terminal-line">root@forum:~# logout</div>
+                </div>
+                
+                <br>
+                <strong style="color: red;">GERÇEK:</strong><br>
+                - Forum hack'i YOK. Echo kendisi yaptı.<br>
+                - 10,247 kullanıcının bilgilerini dark web'de SATTI.<br>
+                - 75,000 dolar kazandı.<br>
+                - "HackerGroup_31" mesajını kendisi yazdı.<br>
+                - Tüm logları sildi.<br><br>
+                
+                <strong>KANIT:</strong><br>
+                - Keylogger kaydı: <span style="color: yellow;">echo_keylog_12092016.txt</span><br>
+                - Silinmiş not dosyası: <span style="color: yellow;">recovered_note.txt</span><br>
+                - Dark web satış belgesi: <span style="color: yellow;">sale_proof.png</span><br>
+                - Banka havalesi: <span style="color: yellow;">75000_usd_transfer.pdf</span>
+            </div>
+        </div>
+
+        <div style="background: rgba(255, 0, 0, 0.1); border: 1px solid red; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <strong style="color: red;">⚠️ SONUÇ:</strong><br>
+            Forum "hack'i" bir yalandı. Echo kendi kullanıcılarını kumar borcu için sattı.
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666; font-size: 11px;">
+            Backup ID: backup_2016_09_12 | Arşivleyen: TechAdmin_Murat | Güvenlik: AES-256
+        </div>
+    </div>
+
+    <button class="screenshot-btn" onclick="takeScreenshot()">
+        📸 Ekran Görüntüsü Al ve Paylaş
+    </button>
+
+    <script>
+      function takeScreenshot() {
+    const flash = document.getElementById('flashEffect');
+    flash.classList.add('active');
+    
+    // Get page info
+    const pageInfo = {
+        'kullanici_Ruzgar.html': {
+            title: 'Rüzgar\'ın Profili',
+            content: `[KULLANICI PROFİLİ - DJ_Ruzgar]
+
+Son Giriş: 13.03.2013 - 02:30:45
+Durum: [PERMANENTLY BANNED by Echo]
+
+=== RÜZGAR'IN SON MESAJI ===
+"Echo'nun DarkFM ile maillerini buldum.
+Bizi SATTI. Saat 03:00'te ifşa edeceğim."
+
+Ban: 03:32:59 (Saldırıdan 1 saniye ÖNCE)
+Echo onu konuşmadan susturdu.`
+        },
+        'arsiv-1357.html': {
+            title: '13 Mart Yayın Arşivi',
+            content: `[YAYIN ARŞİVİ #1357]
+Tarih: 13 Mart 2013
+
+[03:32:58] Rüzgar: "Echo hakkında gerçekleri-"
+[03:32:59] [BAĞLANTI KESİLDİ]
+[03:33:00] [DDoS ATTACK]
+
+Echo firewall'u 03:32:55'te kapattı.
+Saldırı SAHTE!`
+        },
+        'backup_2016_09.html': {
+            title: 'Forum Backup 2016',
+            content: `[ECHO'NUN TERMINAL GEÇMİŞİ]
+
+root@forum:~# mysqldump > backup.sql
+root@forum:~# scp backup.sql darkmarket:/sale/
+root@forum:~# echo "10,247 users - $75,000"
+
+Forum "hack'i" yok. Echo sattı!`
+        },
+        'system_logs_old.html': {
+            title: 'Sistem Logları',
+            content: `[SİSTEM LOGLARI - 13.03.2013]
+
+[03:32:55] Firewall disabled by Admin_Echo
+[03:32:59] /ban DJ_Ruzgar (by Echo)
+[03:33:02] DarkFM connection (by Echo)
+
+Saldırı Echo'nun izniyle oldu!`
+        }
+    };
+    
+    // Get current page filename
+    const filename = window.location.pathname.split('/').pop();
+    const info = pageInfo[filename];
+    
+    if (info) {
+        // Save to localStorage
+        localStorage.setItem(`screenshot_${filename}`, JSON.stringify(info));
+        
+        setTimeout(() => {
+            flash.classList.remove('active');
+            
+            // Show success message
+            alert('✅ Ekran görüntüsü alındı!\n\nBu pencere kapanacak.\nGrup sohbetinde "Paylaş" butonuna tıklayın.');
+            
+            // Close the window
+            window.close();
+        }, 500);
+    }
+}
+    </script>
+</body>
+</html>

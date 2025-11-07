@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yayın Arşivi #1357</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e8e6e3;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .archive-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .archive-header {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        .archive-title {
+            color: #4a6b8a;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .archive-meta {
+            color: #666;
+            font-size: 12px;
+        }
+
+        .broadcast-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .info-card {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-left: 3px solid #4a6b8a;
+        }
+
+        .info-card-label {
+            color: #666;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .info-card-value {
+            color: #e8e6e3;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .transcript-section {
+            background: #000;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border: 1px solid #333;
+        }
+
+        .transcript-title {
+            color: #4a6b8a;
+            font-size: 14px;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .transcript-line {
+            padding: 8px 0;
+            border-bottom: 1px solid #111;
+            font-size: 12px;
+        }
+
+        .timestamp {
+            color: #666;
+            margin-right: 10px;
+        }
+
+        .speaker {
+            color: #4a6b8a;
+            font-weight: bold;
+        }
+
+        .message {
+            color: #e8e6e3;
+        }
+
+        .error-line {
+            color: #ff6b6b;
+        }
+
+        .critical-line {
+            color: #ff0000;
+            font-weight: bold;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 8px;
+            margin: 5px 0;
+        }
+
+        .notes-section {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px dashed #00ff00;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .notes-title {
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .screenshot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 15px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .screenshot-btn:hover {
+            background: linear-gradient(135deg, #00cc00, #00ff00);
+            transform: translateY(-2px);
+        }
+
+        .flash-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flash-effect.active {
+            animation: flash 0.5s;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 30% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-effect" id="flashEffect"></div>
+
+    <div class="archive-container">
+        <div class="archive-header">
+            <div class="archive-title">📻 Yayın Arşivi #1357</div>
+            <div class="archive-meta">
+                13 Mart 2013 • DJ: Rüzgar • Durum: <span style="color: red;">KESİNTİYE UĞRADI</span>
+            </div>
+        </div>
+
+        <div class="broadcast-info">
+            <div class="info-card">
+                <div class="info-card-label">Yayın Tarihi</div>
+                <div class="info-card-value">13.03.2013</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Başlama Saati</div>
+                <div class="info-card-value">03:32:50</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Süre</div>
+                <div class="info-card-value" style="color: red;">00:09:14</div>
+            </div>
+            <div class="info-card">
+                <div class="info-card-label">Dinleyici</div>
+                <div class="info-card-value">1,337 kişi</div>
+            </div>
+        </div>
+
+        <div style="background: rgba(255, 0, 0, 0.1); border: 1px solid red; padding: 15px; border-radius: 5px; margin: 20px 0;">
+            <strong style="color: red;">⚠️ UYARI:</strong> 
+            Bu yayın beklenmedik bir şekilde kesilmiştir. Yayın sırasında sistem hatası meydana gelmiştir.
+        </div>
+
+        <div class="transcript-section">
+            <div class="transcript-title">📝 Yayın Transcript</div>
+            
+            <div class="transcript-line">
+                <span class="timestamp">[03:32:50]</span>
+                <span class="speaker">DJ_Ruzgar:</span>
+                <span class="message">İyi geceler arkadaşlar</span>
+            </div>
+            
+            <div class="transcript-line">
+                <span class="timestamp">[03:32:52]</span>
+                <span class="speaker">DJ_Ruzgar:</span>
+                <span class="message">1337 kişi çevrimiçi! Rekor!</span>
+            </div>
+            
+            <div class="transcript-line">
+                <span class="timestamp">[03:32:55]</span>
+                <span class="speaker">DJ_Ruzgar:</span>
+                <span class="message">Bu gece çok önemli bir şey söyleyeceğim</span>
+            </div>
+            
+            <div class="transcript-line">
+                <span class="timestamp">[03:32:57]</span>
+                <span class="speaker">DJ_Ruzgar:</span>
+                <span class="message">Uzun süredir sessiz kaldım ama artık konuşmalıyım</span>
+            </div>
+            
+            <div class="transcript-line">
+                <span class="timestamp">[03:32:58]</span>
+                <span class="speaker">DJ_Ruzgar:</span>
+                <span class="message">Echo hakkında gerçekleri-</span>
+            </div>
+            
+            <div class="critical-line">
+                <span class="timestamp">[03:32:59]</span>
+                <span class="error-line">⚠️ [BAĞLANTI KESİLDİ]</span>
+            </div>
+            
+            <div class="critical-line">
+                <span class="timestamp">[03:33:00]</span>
+                <span class="error-line">⚠️ [DDoS ATTACK DETECTED]</span>
+            </div>
+            
+            <div class="critical-line">
+                <span class="timestamp">[03:33:01]</span>
+                <span class="error-line">⚠️ [1337 USERS DISCONNECTED]</span>
+            </div>
+            
+            <div class="critical-line">
+                <span class="timestamp">[03:33:05]</span>
+                <span class="error-line">⚠️ [SERVER SHUTDOWN]</span>
+            </div>
+        </div>
+
+        <!-- GİZLİ KANIT -->
+        <div class="notes-section">
+            <div class="notes-title">🔒 MURAT'IN GİZLİ NOTLARI</div>
+            <div style="color: #0f0; font-size: 12px; line-height: 1.8;">
+                <strong>GERÇEK ZAMAN ÇİZELGESİ:</strong><br><br>
+                
+                [03:32:50] Rüzgar yayına başladı<br>
+                [03:32:55] <span style="color: #ff6b6b;">Echo firewall'u MANUEL OLARAK KAPATTI</span><br>
+                [03:32:58] Rüzgar Echo'yu ifşa etmeye başladı<br>
+                [03:32:59] <span style="color: #ff6b6b;">Echo, Rüzgar'ı BANLA komutu verdi</span><br>
+                [03:33:00] "Saldırı" başladı (ÖNCEDEN PLANLANMIŞTI)<br>
+                [03:33:01] <span style="color: #ff6b6b;">Rüzgar'ın TÜM VERİLERİ silindi</span><br><br>
+                
+                <strong style="color: red;">SONUÇ:</strong><br>
+                Saldırı gerçek değildi.<br>
+                Echo, Rüzgar konuşmadan önce onu susturdu.<br>
+                Tüm plan dakika dakika planlanmıştı.<br><br>
+                
+                <strong>KANIT:</strong><br>
+                Echo'nun firewall logları: <span style="color: yellow;">"Manually disabled by Admin_Echo"</span><br>
+                Ban komutu timestamp: <span style="color: yellow;">03:32:59 (Saldırıdan 1 saniye ÖNCE)</span><br>
+                DarkFM bağlantısı: <span style="color: yellow;">03:33:02 (Echo'nun izni ile)</span><br><br>
+                
+                Rüzgar'ın son sözleri hiç duyulmadı.<br>
+                Echo kazandı.
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666; font-size: 11px;">
+            Arşiv ID: broadcast_1357 | Sunucu: archived_2013 | Durum: CORRUPTED
+        </div>
+    </div>
+
+    <button class="screenshot-btn" onclick="takeScreenshot()">
+        📸 Ekran Görüntüsü Al ve Paylaş
+    </button>
+
+    <script>
+      function takeScreenshot() {
+    const flash = document.getElementById('flashEffect');
+    flash.classList.add('active');
+    
+    // Get page info
+    const pageInfo = {
+        'kullanici_Ruzgar.html': {
+            title: 'Rüzgar\'ın Profili',
+            content: `[KULLANICI PROFİLİ - DJ_Ruzgar]
+
+Son Giriş: 13.03.2013 - 02:30:45
+Durum: [PERMANENTLY BANNED by Echo]
+
+=== RÜZGAR'IN SON MESAJI ===
+"Echo'nun DarkFM ile maillerini buldum.
+Bizi SATTI. Saat 03:00'te ifşa edeceğim."
+
+Ban: 03:32:59 (Saldırıdan 1 saniye ÖNCE)
+Echo onu konuşmadan susturdu.`
+        },
+        'arsiv-1357.html': {
+            title: '13 Mart Yayın Arşivi',
+            content: `[YAYIN ARŞİVİ #1357]
+Tarih: 13 Mart 2013
+
+[03:32:58] Rüzgar: "Echo hakkında gerçekleri-"
+[03:32:59] [BAĞLANTI KESİLDİ]
+[03:33:00] [DDoS ATTACK]
+
+Echo firewall'u 03:32:55'te kapattı.
+Saldırı SAHTE!`
+        },
+        'backup_2016_09.html': {
+            title: 'Forum Backup 2016',
+            content: `[ECHO'NUN TERMINAL GEÇMİŞİ]
+
+root@forum:~# mysqldump > backup.sql
+root@forum:~# scp backup.sql darkmarket:/sale/
+root@forum:~# echo "10,247 users - $75,000"
+
+Forum "hack'i" yok. Echo sattı!`
+        },
+        'system_logs_old.html': {
+            title: 'Sistem Logları',
+            content: `[SİSTEM LOGLARI - 13.03.2013]
+
+[03:32:55] Firewall disabled by Admin_Echo
+[03:32:59] /ban DJ_Ruzgar (by Echo)
+[03:33:02] DarkFM connection (by Echo)
+
+Saldırı Echo'nun izniyle oldu!`
+        }
+    };
+    
+    // Get current page filename
+    const filename = window.location.pathname.split('/').pop();
+    const info = pageInfo[filename];
+    
+    if (info) {
+        // Save to localStorage
+        localStorage.setItem(`screenshot_${filename}`, JSON.stringify(info));
+        
+        setTimeout(() => {
+            flash.classList.remove('active');
+            
+            // Show success message
+            alert('✅ Ekran görüntüsü alındı!\n\nBu pencere kapanacak.\nGrup sohbetinde "Paylaş" butonuna tıklayın.');
+            
+            // Close the window
+            window.close();
+        }, 500);
+    }
+}
+    </script>
+</body>
+</html>

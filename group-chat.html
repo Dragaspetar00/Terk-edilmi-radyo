@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grup Sohbet - Kanıt Avcılığı</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0a0a0a;
+            font-family: 'Courier New', monospace;
+            overflow: hidden;
+        }
+
+        /* Chat Container */
+        .chat-wrapper {
+            display: flex;
+            height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1a1a1a;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background: #0f0f0f;
+            border-right: 1px solid #333;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #333;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+        }
+
+        .sidebar-title {
+            color: #4a6b8a;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-subtitle {
+            color: #666;
+            font-size: 10px;
+            margin-top: 5px;
+        }
+
+        .participants {
+            padding: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .participant {
+            padding: 10px;
+            margin: 5px 0;
+            background: rgba(74, 107, 138, 0.05);
+            border-left: 2px solid transparent;
+            border-radius: 4px;
+        }
+
+        .participant.active {
+            background: rgba(74, 107, 138, 0.1);
+            border-left-color: #4a6b8a;
+        }
+
+        .participant-name {
+            color: #e8e6e3;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 5px #00ff00;
+            animation: pulse 2s infinite;
+        }
+
+        .participant-role {
+            font-size: 10px;
+            color: #666;
+            margin-top: 3px;
+        }
+
+        /* Active Mission */
+        .active-mission {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .mission-title {
+            color: #00ff00;
+            font-size: 12px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        .mission-item {
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid rgba(0, 255, 0, 0.2);
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .mission-item:hover {
+            background: rgba(0, 255, 0, 0.1);
+            border-color: #00ff00;
+        }
+
+        .mission-item.completed {
+            opacity: 0.5;
+            background: rgba(100, 100, 100, 0.1);
+            border-color: #666;
+        }
+
+        .mission-item.completed::before {
+            content: "✅ ";
+        }
+
+        .mission-name {
+            color: #00ff00;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .mission-item.completed .mission-name {
+            color: #666;
+            text-decoration: line-through;
+        }
+
+        .mission-hint {
+            color: #666;
+            font-size: 10px;
+            margin-top: 5px;
+            line-height: 1.4;
+        }
+
+        /* Progress Tracker */
+        .evidence-progress {
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid #333;
+        }
+
+        .progress-title {
+            color: #00ff00;
+            font-size: 11px;
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #1a1a1a;
+            border: 1px solid #00ff00;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00ff00, #00cc00);
+            width: 0%;
+            transition: width 0.5s;
+            box-shadow: 0 0 10px #00ff00;
+        }
+
+        .progress-text {
+            color: #00ff00;
+            font-size: 10px;
+            margin-top: 8px;
+            text-align: center;
+        }
+
+        /* Chat Area */
+        .chat-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #0a0a0a;
+        }
+
+        .chat-header {
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a1a, #0a0a0a);
+            border-bottom: 1px solid #333;
+        }
+
+        .chat-title {
+            color: #e8e6e3;
+            font-size: 16px;
+        }
+
+        .chat-info {
+            color: #666;
+            font-size: 11px;
+            margin-top: 5px;
+        }
+
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Message Types */
+        .message {
+            max-width: 70%;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .message.system {
+            align-self: center;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            padding: 8px 15px;
+            border-radius: 5px;
+            color: #ff6b6b;
+            font-size: 11px;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        .message.hacker,
+        .message.murat,
+        .message.you {
+            align-self: flex-start;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 12px;
+        }
+
+        .message.you {
+            align-self: flex-end;
+            background: rgba(74, 107, 138, 0.1);
+            border-color: #4a6b8a;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .message-sender {
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+        .message.hacker .message-sender {
+            color: #00ff00;
+        }
+
+        .message.murat .message-sender {
+            color: #4a6b8a;
+        }
+
+        .message.you .message-sender {
+            color: #8b4513;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #666;
+        }
+
+        .message-content {
+            color: #e8e6e3;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid #4a6b8a;
+            color: #4a6b8a;
+            padding: 8px 16px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 12px;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+
+        .action-btn:hover {
+            background: #4a6b8a;
+            color: #000;
+            transform: translateY(-2px);
+        }
+
+        .action-btn.primary {
+            border-color: #00ff00;
+            color: #00ff00;
+        }
+
+        .action-btn.primary:hover {
+            background: #00ff00;
+        }
+
+        .action-btn.danger {
+            border-color: #ff0000;
+            color: #ff0000;
+        }
+
+        .action-btn.danger:hover {
+            background: #ff0000;
+            color: #fff;
+        }
+
+        /* Screenshot Preview */
+        .screenshot-preview {
+            margin: 10px 0;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            overflow: hidden;
+            animation: flash 0.5s;
+        }
+
+        .screenshot-content {
+            background: #000;
+            padding: 15px;
+            color: #0f0;
+            font-size: 11px;
+            line-height: 1.5;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        /* Typing Indicator */
+        .typing-indicator {
+            align-self: flex-start;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 12px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .typing-indicator.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+            align-items: center;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #4a6b8a;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+        /* Animations */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes typingDot {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.7; }
+            30% { transform: translateY(-8px); opacity: 1; }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 30% { opacity: 1; }
+        }
+
+        /* Scrollbar */
+        .messages-area::-webkit-scrollbar,
+        .active-mission::-webkit-scrollbar,
+        .screenshot-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-area::-webkit-scrollbar-track,
+        .active-mission::-webkit-scrollbar-track,
+        .screenshot-content::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        .messages-area::-webkit-scrollbar-thumb,
+        .active-mission::-webkit-scrollbar-thumb,
+        .screenshot-content::-webkit-scrollbar-thumb {
+            background: #4a6b8a;
+            border-radius: 3px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay" style="opacity: 0.02;"></div>
+
+    <div class="chat-wrapper">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-title">🔒 Kanıt Avcılığı</div>
+                <div class="sidebar-subtitle">Şifreli Grup Sohbeti</div>
+            </div>
+            
+            <div class="participants">
+                <div style="color: #666; font-size: 11px; margin-bottom: 10px; text-transform: uppercase;">Katılımcılar</div>
+                <div class="participant active">
+                    <div class="participant-name">
+                        <span class="status-dot"></span>
+                        Siz
+                    </div>
+                    <div class="participant-role">Araştırmacı</div>
+                </div>
+                <div class="participant active">
+                    <div class="participant-name">
+                        <span class="status-dot"></span>
+                        CodeBreaker_31
+                    </div>
+                    <div class="participant-role">Hacker</div>
+                </div>
+                <div class="participant" id="muratParticipant">
+                    <div class="participant-name">
+                        <span class="status-dot" style="background: #666; box-shadow: none;"></span>
+                        TechAdmin_Murat
+                    </div>
+                    <div class="participant-role">Bekleniyor...</div>
+                </div>
+            </div>
+
+            <!-- Active Missions -->
+            <div class="active-mission">
+                <div class="mission-title">🎯 AKTİF GÖREVLER</div>
+                <div id="missionList">
+                    <div style="color: #666; font-size: 11px; text-align: center; padding: 20px;">
+                        Henüz görev yok
+                    </div>
+                </div>
+            </div>
+
+            <div class="evidence-progress">
+                <div class="progress-title">🔍 KANIT İLERLEMESİ</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-text"><span id="progressCount">0</span>/4 Kanıt Bulundu</div>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-area">
+            <div class="chat-header">
+                <div class="chat-title">🔍 Gizli Kanıt Avcılığı Operasyonu</div>
+                <div class="chat-info">⚠️ Şifreli Kanal • <span id="participantCount">2</span> katılımcı • Kayıt yapılmıyor</div>
+            </div>
+
+            <div class="messages-area" id="messagesArea">
+                <!-- Messages will be added here dynamically -->
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="messageSound">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiDYIIGfA6uekTQwOUKXh8LNhGwU7k9ryzHgsAi9+zPLeijgIH2XD7Omkbg==" type="audio/wav">
+    </audio>
+
+    <script src="js/group-chat.js"></script>
+</body>
+</html>

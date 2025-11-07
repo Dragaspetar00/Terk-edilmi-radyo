@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Yayın Kaynağı Bulunamadı</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #000;
+            overflow: hidden;
+        }
+        
+        .error-404 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .error-container {
+            text-align: center;
+            animation: fade-in 2s;
+            z-index: 10;
+            position: relative;
+        }
+        
+        .error-code {
+            font-size: 150px;
+            font-family: 'VT323', monospace;
+            color: #8b4513;
+            text-shadow: 
+                0 0 10px rgba(139, 69, 19, 0.8),
+                0 0 20px rgba(139, 69, 19, 0.6),
+                0 0 30px rgba(139, 69, 19, 0.4);
+            animation: glitch 2s infinite;
+            margin: 0;
+        }
+        
+        .error-message {
+            font-size: 24px;
+            margin: 20px 0;
+            color: #e8e6e3;
+            opacity: 0.8;
+            font-family: 'Share Tech Mono', monospace;
+        }
+        
+        .error-details {
+            color: #666;
+            font-size: 14px;
+            margin: 20px 0;
+            line-height: 1.6;
+        }
+        
+        .error-logs {
+            margin: 30px auto;
+            padding: 20px;
+            background: rgba(42, 42, 42, 0.5);
+            border: 1px solid #333;
+            max-width: 500px;
+            text-align: left;
+            font-family: monospace;
+            font-size: 12px;
+            color: #0f0;
+        }
+        
+        .return-link {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 12px 30px;
+            border: 2px solid #8b4513;
+            color: #8b4513;
+            text-decoration: none;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 14px;
+        }
+        
+        .return-link:hover {
+            background: #8b4513;
+            color: #000;
+            box-shadow: 0 0 20px rgba(139, 69, 19, 0.5);
+        }
+        
+        .broken-links {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10px;
+            color: #444;
+        }
+        
+        .broken-links a {
+            color: #444;
+            text-decoration: line-through;
+            margin: 0 10px;
+        }
+        
+        .ghost-text {
+            position: absolute;
+            color: #111;
+            font-size: 200px;
+            font-weight: bold;
+            opacity: 0.5;
+            z-index: 1;
+            user-select: none;
+            animation: float 10s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+        
+        @keyframes fade-in {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .glitch-text {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .glitch-text::before,
+        .glitch-text::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .glitch-text::before {
+            animation: glitch-1 0.3s infinite;
+            color: #ff0040;
+            z-index: -1;
+        }
+        
+        .glitch-text::after {
+            animation: glitch-2 0.3s infinite;
+            color: #00ffff;
+            z-index: -2;
+        }
+    </style>
+</head>
+<body class="error-404">
+    <div class="noise-overlay"></div>
+    <div class="scan-line"></div>
+    
+    <div class="ghost-text">404</div>
+    
+    <div class="error-container">
+        <h1 class="error-code glitch" data-text="404">404</h1>
+        <p class="error-message">
+            <span class="glitch-text" data-text="Yayın Kaynağı Bulunamadı">
+                Yayın Kaynağı Bulunamadı
+            </span>
+        </p>
+        
+        <div class="error-details">
+            Aradığınız sayfa silinmiş, taşınmış veya hiç var olmamış olabilir.<br>
+            Ya da DarkFM tarafından yok edilmiş...
+        </div>
+        
+        <div class="error-logs">
+            > Searching for requested file...<br>
+            > File not found in /var/www/radio/<br>
+            > Checking backup server... <span style="color: red">FAILED</span><br>
+            > Attempting recovery... <span style="color: red">FAILED</span><br>
+            > <br>
+            > Last modification: 23/08/2017 14:33:21<br>
+            > Modified by: Echo_Admin<br>
+            > Reason: "Shutting down everything"<br>
+            > <br>
+            > <span style="color: yellow">[WARNING] This domain will expire soon</span>
+        </div>
+        
+        <a href="index.html" class="return-link">Ana Yayına Dön</a>
+        
+        <div class="broken-links">
+            Diğer kırık bağlantılar:
+            <a href="#">/forum</a>
+            <a href="#">/chat</a>
+            <a href="#">/users</a>
+            <a href="#">/admin</a>
+        </div>
+    </div>
+    
+    <!-- Hidden messages in source -->
+    <!-- 
+        They're all gone now.
+        But the signal remains.
+        Forever broadcasting into the void.
+        
+        DJ_Rüzgar was here - 2013
+        NightOwl was here - 2014  
+        Echo was here - 2017
+        ??? is here - 2025
+    -->
+    
+    <script>
+        // Random glitch effects on 404
+        setInterval(() => {
+            if (Math.random() > 0.9) {
+                document.body.style.filter = `hue-rotate(${Math.random() * 360}deg)`;
+                setTimeout(() => {
+                    document.body.style.filter = '';
+                }, 100);
+            }
+        }, 3000);
+        
+        // Console messages
+        console.log('%c404 - Bu sayfa artık yok.', 'color: red; font-size: 20px;');
+        console.log('Belki de hiç olmadı...');
+    </script>
+</body>
+</html>

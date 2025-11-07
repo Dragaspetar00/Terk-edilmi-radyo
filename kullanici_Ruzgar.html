@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kullanıcı Profili - DJ_Ruzgar</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e8e6e3;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #4a6b8a, #2a4a5a);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+        }
+
+        .profile-info h1 {
+            color: #4a6b8a;
+            margin: 0;
+            font-size: 28px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            background: rgba(255, 0, 0, 0.2);
+            color: red;
+            padding: 5px 15px;
+            border-radius: 3px;
+            font-size: 12px;
+            margin-top: 8px;
+            border: 1px solid red;
+        }
+
+        .info-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.3);
+            border-left: 3px solid #4a6b8a;
+        }
+
+        .info-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #222;
+        }
+
+        .info-label {
+            width: 180px;
+            color: #666;
+            font-size: 13px;
+        }
+
+        .info-value {
+            flex: 1;
+            color: #e8e6e3;
+            font-size: 13px;
+        }
+
+        .warning-box {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid red;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 5px;
+            color: #ff6b6b;
+        }
+
+        .hidden-notes {
+            background: rgba(0, 255, 0, 0.05);
+            border: 2px dashed #00ff00;
+            padding: 20px;
+            margin: 20px 0;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+        .hidden-notes-title {
+            color: #00ff00;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .screenshot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 15px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .screenshot-btn:hover {
+            background: linear-gradient(135deg, #00cc00, #00ff00);
+            transform: translateY(-2px);
+        }
+
+        .flash-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flash-effect.active {
+            animation: flash 0.5s;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 30% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-effect" id="flashEffect"></div>
+
+    <div class="profile-container">
+        <div class="profile-header">
+            <div class="avatar">🎧</div>
+            <div class="profile-info">
+                <h1>DJ_Ruzgar</h1>
+                <div class="status-badge">⚠️ PERMANENTLY BANNED</div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3 style="color: #4a6b8a; margin-bottom: 15px;">Hesap Bilgileri</h3>
+            <div class="info-row">
+                <div class="info-label">Kullanıcı Adı:</div>
+                <div class="info-value">DJ_Ruzgar</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Kayıt Tarihi:</div>
+                <div class="info-value">01.01.2009</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Son Giriş:</div>
+                <div class="info-value">13.03.2013 - 02:30:45</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Durum:</div>
+                <div class="info-value" style="color: red;">BANNED (Kalıcı)</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Ban Tarihi:</div>
+                <div class="info-value">13.03.2013 - 03:32:59</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Ban Sebebi:</div>
+                <div class="info-value">"Sistem kurallarını ihlal"</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Ban Veren:</div>
+                <div class="info-value" style="color: #8b4513;">Admin_Echo</div>
+            </div>
+        </div>
+
+        <div class="warning-box">
+            <strong>⚠️ UYARI:</strong> Bu kullanıcı hesabı kalıcı olarak kapatılmıştır. Tüm veriler silinmiştir.
+        </div>
+
+        <div class="info-section">
+            <h3 style="color: #4a6b8a; margin-bottom: 15px;">İstatistikler</h3>
+            <div class="info-row">
+                <div class="info-label">Toplam Yayın:</div>
+                <div class="info-value">847 yayın</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Toplam Dinleyici:</div>
+                <div class="info-value">142,384 kişi</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Ortalama Dinleyici:</div>
+                <div class="info-value">3,241 kişi/yayın</div>
+            </div>
+            <div class="info-row">
+                <div class="info-label">Son Yayın:</div>
+                <div class="info-value">13.03.2013 - 03:32:50 (Kesintiye uğradı)</div>
+            </div>
+        </div>
+
+        <!-- GİZLİ KANIT KISMI -->
+        <div class="hidden-notes">
+            <div class="hidden-notes-title">
+                🔒 ÖZEL NOTLAR (SADECE TechAdmin_Murat GÖREBİLİR)
+            </div>
+            <div style="color: #0f0;">
+                <strong>Rüzgar'ın Son Mesajı (13.03.2013 02:30):</strong><br><br>
+                
+                "Murat kardeşim,<br><br>
+                
+                Echo'nun DarkFM ile mailleşmelerini buldum.<br>
+                O bizi SATTI. Para karşılığında satmış hepimizi.<br><br>
+                
+                Saat 03:00'te canlı yayına çıkacağım.<br>
+                5000 dinleyicinin önünde ifşa edeceğim.<br><br>
+                
+                Eğer bana bir şey olursa...<br>
+                Sen devam ettir.<br><br>
+                
+                Gerçek gün ışığına çıkmalı.<br><br>
+                
+                - Rüzgar"
+                <br><br>
+                
+                <strong style="color: #ff6b6b;">ZAMAN ÇİZELGESİ:</strong><br>
+                [02:30:45] Rüzgar'ın son mesajı<br>
+                [03:32:50] Yayın başladı - 1337 dinleyici<br>
+                [03:32:55] Echo firewall'u kapattı<br>
+                [03:32:58] Rüzgar: "Bu gece Echo hakkında-"<br>
+                [03:32:59] Echo, Rüzgar'ı banladı<br>
+                [03:33:00] "DDoS saldırısı" başladı<br>
+                [03:33:01] Tüm veriler silindi<br><br>
+                
+                <strong style="color: red;">SONUÇ:</strong><br>
+                Rüzgar gerçeği ifşa edemedi.<br>
+                Echo onu saldırı başlamadan durdurdu.<br>
+                Tüm plan mükemmel işledi.
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666; font-size: 11px;">
+            Profil ID: usr_1337 | Son Güncelleme: 13.03.2013 03:33:01
+        </div>
+    </div>
+
+    <button class="screenshot-btn" onclick="takeScreenshot()">
+        📸 Ekran Görüntüsü Al ve Paylaş
+    </button>
+
+    <script>
+        function takeScreenshot() {
+    const flash = document.getElementById('flashEffect');
+    flash.classList.add('active');
+    
+    // Get page info
+    const pageInfo = {
+        'kullanici_Ruzgar.html': {
+            title: 'Rüzgar\'ın Profili',
+            content: `[KULLANICI PROFİLİ - DJ_Ruzgar]
+
+Son Giriş: 13.03.2013 - 02:30:45
+Durum: [PERMANENTLY BANNED by Echo]
+
+=== RÜZGAR'IN SON MESAJI ===
+"Echo'nun DarkFM ile maillerini buldum.
+Bizi SATTI. Saat 03:00'te ifşa edeceğim."
+
+Ban: 03:32:59 (Saldırıdan 1 saniye ÖNCE)
+Echo onu konuşmadan susturdu.`
+        },
+        'arsiv-1357.html': {
+            title: '13 Mart Yayın Arşivi',
+            content: `[YAYIN ARŞİVİ #1357]
+Tarih: 13 Mart 2013
+
+[03:32:58] Rüzgar: "Echo hakkında gerçekleri-"
+[03:32:59] [BAĞLANTI KESİLDİ]
+[03:33:00] [DDoS ATTACK]
+
+Echo firewall'u 03:32:55'te kapattı.
+Saldırı SAHTE!`
+        },
+        'backup_2016_09.html': {
+            title: 'Forum Backup 2016',
+            content: `[ECHO'NUN TERMINAL GEÇMİŞİ]
+
+root@forum:~# mysqldump > backup.sql
+root@forum:~# scp backup.sql darkmarket:/sale/
+root@forum:~# echo "10,247 users - $75,000"
+
+Forum "hack'i" yok. Echo sattı!`
+        },
+        'system_logs_old.html': {
+            title: 'Sistem Logları',
+            content: `[SİSTEM LOGLARI - 13.03.2013]
+
+[03:32:55] Firewall disabled by Admin_Echo
+[03:32:59] /ban DJ_Ruzgar (by Echo)
+[03:33:02] DarkFM connection (by Echo)
+
+Saldırı Echo'nun izniyle oldu!`
+        }
+    };
+    
+    // Get current page filename
+    const filename = window.location.pathname.split('/').pop();
+    const info = pageInfo[filename];
+    
+    if (info) {
+        // Save to localStorage
+        localStorage.setItem(`screenshot_${filename}`, JSON.stringify(info));
+        
+        setTimeout(() => {
+            flash.classList.remove('active');
+            
+            // Show success message
+            alert('✅ Ekran görüntüsü alındı!\n\nBu pencere kapanacak.\nGrup sohbetinde "Paylaş" butonuna tıklayın.');
+            
+            // Close the window
+            window.close();
+        }, 500);
+    }
+}
+    </script>
+</body>
+</html>

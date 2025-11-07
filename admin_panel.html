@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Radyo FM 98.4</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e8e6e3;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .admin-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            border-radius: 8px;
+            padding: 30px;
+        }
+
+        .admin-header {
+            background: linear-gradient(135deg, #8b4513, #654321);
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 30px;
+        }
+
+        .admin-title {
+            color: #e8e6e3;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .login-form {
+            max-width: 400px;
+            margin: 50px auto;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid #333;
+            border-radius: 5px;
+        }
+
+        .form-group {
+            margin: 20px 0;
+        }
+
+        .form-label {
+            color: #666;
+            font-size: 13px;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            background: #000;
+            border: 1px solid #333;
+            color: #e8e6e3;
+            font-family: inherit;
+            border-radius: 3px;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 12px;
+            background: #8b4513;
+            border: none;
+            color: white;
+            cursor: not-allowed;
+            border-radius: 3px;
+            opacity: 0.5;
+        }
+
+        .error-message {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid red;
+            padding: 15px;
+            margin: 20px 0;
+            text-align: center;
+            color: #ff6b6b;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <div class="admin-title">🔒 Admin Panel</div>
+        </div>
+
+        <div class="error-message">
+            ⚠️ ERİŞİM REDDEDİLDİ<br>
+            Bu panel 23 Ağustos 2017 tarihinde kapatılmıştır.
+        </div>
+
+        <div class="login-form">
+            <h3 style="color: #8b4513; text-align: center; margin-bottom: 30px;">GİRİŞ YAP</h3>
+            
+            <div class="form-group">
+                <label class="form-label">Kullanıcı Adı:</label>
+                <input type="text" class="form-input" disabled>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">Şifre:</label>
+                <input type="password" class="form-input" disabled>
+            </div>
+            
+            <button class="login-btn" disabled>SİSTEM KAPALI</button>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px; color: #666; font-size: 12px;">
+            Son Admin Girişi: Echo_Admin - 23.08.2017 14:33:21<br>
+            Sistem Durumu: <span style="color: red;">KAPALI</span>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Şifreli Sohbet - TechAdmin_Murat</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0a;
+            overflow: hidden;
+        }
+
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            max-width: 800px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
+            position: relative;
+        }
+
+        /* Header */
+        .chat-header {
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #4a6b8a;
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-btn {
+            font-size: 20px;
+            color: #4a6b8a;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #e8e6e3;
+        }
+
+        .contact-status {
+            font-size: 12px;
+            color: #00ff00;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        .encryption-badge {
+            background: rgba(74, 107, 138, 0.2);
+            padding: 5px 10px;
+            border-radius: 3px;
+            font-size: 10px;
+            color: #4a6b8a;
+            border: 1px solid #4a6b8a;
+        }
+
+        /* Messages Area */
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 12px 16px;
+            border-radius: 8px;
+            position: relative;
+            animation: slideIn 0.3s ease-out;
+            word-wrap: break-word;
+        }
+
+        .message.received {
+            align-self: flex-start;
+            background: #2a2a2a;
+            border: 1px solid #4a6b8a;
+            color: #e8e6e3;
+        }
+
+        .message.system {
+            align-self: center;
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid red;
+            color: #ff6b6b;
+            font-size: 12px;
+            max-width: 90%;
+            text-align: center;
+        }
+
+        .message.evidence {
+            align-self: flex-start;
+            background: rgba(0, 255, 0, 0.05);
+            border: 1px solid #00ff00;
+            max-width: 85%;
+        }
+
+        .evidence-header {
+            color: #00ff00;
+            font-weight: bold;
+            font-size: 13px;
+            margin-bottom: 8px;
+            font-family: monospace;
+        }
+
+        .evidence-content {
+            background: #000;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 11px;
+            line-height: 1.5;
+            margin-top: 8px;
+            color: #0f0;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .message-time {
+            font-size: 10px;
+            color: #666;
+            margin-top: 5px;
+            text-align: right;
+        }
+
+        .typing-indicator {
+            display: none;
+            align-self: flex-start;
+            background: #2a2a2a;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #4a6b8a;
+        }
+
+        .typing-indicator.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 4px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: #4a6b8a;
+            border-radius: 50%;
+            animation: typingDot 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        /* Continue Button */
+        .continue-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 15px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 100;
+            display: none;
+            opacity: 0;
+            transition: all 0.5s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .continue-button.show {
+            display: block;
+            opacity: 1;
+        }
+
+        .continue-button:hover {
+            background: linear-gradient(135deg, #00cc00, #00ff00);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.4);
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes typingDot {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        /* Scrollbar */
+        .messages-container::-webkit-scrollbar,
+        .evidence-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .messages-container::-webkit-scrollbar-track,
+        .evidence-content::-webkit-scrollbar-track {
+            background: #1a1a1a;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb,
+        .evidence-content::-webkit-scrollbar-thumb {
+            background: #4a6b8a;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body>
+    <div class="noise-overlay" style="opacity: 0.02;"></div>
+
+    <div class="chat-container">
+        <!-- Header -->
+        <div class="chat-header">
+            <a href="about.html" class="back-btn">←</a>
+            <div class="contact-info">
+                <div class="contact-name">TechAdmin_Murat</div>
+                <div class="contact-status">
+                    <span class="status-dot"></span>
+                    Çevrimiçi
+                </div>
+            </div>
+            <div class="encryption-badge">
+                🔒 AES-256 Şifreli
+            </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="messages-container" id="messagesContainer">
+            <!-- Messages will be added here dynamically -->
+        </div>
+
+        <!-- Typing Indicator -->
+        <div class="typing-indicator" id="typingIndicator">
+            <div class="typing-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </div>
+
+    <a href="group-chat.html" class="continue-button" id="continueBtn">
+        🔍 Daha Fazla Kanıt İçin Grup Sohbetine Katıl →
+    </a>
+
+    <audio id="messageSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBSuBzvLZiDYIIGfA6uekTQwOUKXh8LNhGwU7k9ryzHgsAi9+zPLeijgIH2XD7Omkbg==" type="audio/wav">
+    </audio>
+
+    <script>
+        const messagesContainer = document.getElementById('messagesContainer');
+        const typingIndicator = document.getElementById('typingIndicator');
+        const messageSound = document.getElementById('messageSound');
+        const continueBtn = document.getElementById('continueBtn');
+
+        // Message queue with timings
+        const messageQueue = [
+            { type: 'system', text: '🔒 Bağlantı kuruldu. Şifreli kanal aktif.', delay: 500 },
+            { type: 'system', text: '⚠️ Bu konuşma kaydedilmemektedir.', delay: 1000 },
+            { type: 'received', text: 'Merhaba.', delay: 2000 },
+            { type: 'received', text: 'Ben Murat. Beni hatırlamayabilirsin ama ben her şeyi hatırlıyorum.', delay: 2500 },
+            { type: 'received', text: '7 yıldır sustum. Ama artık konuşma zamanı.', delay: 3000 },
+            { type: 'system', text: '⚠️ UYARI: Hassas bilgiler paylaşılacak', delay: 2000 },
+            { type: 'received', text: 'Radyo FM 98.4 hakkında gerçeği öğrenmek istiyor musun?', delay: 2500 },
+            { type: 'received', text: 'Echo\'nun sana anlattıkları yalanlarla dolu.', delay: 3000 },
+            { type: 'received', text: 'DarkFM saldırısı... Forum hack\'i... Rüzgar\'ın kayboluşu...', delay: 3500 },
+            { type: 'received', text: 'Hiçbiri tesadüf değildi.', delay: 2000 },
+            
+            { type: 'evidence', title: '[KANIT #1] ECHO\'NUN İHANETİ', delay: 3000, 
+              content: `=== ŞİFRELİ E-POSTA ===
+Kimden: DarkFM_CEO@darknet.onion
+Kime: Echo@radyofm.com
+Tarih: 10 Mart 2013, 22:45
+
+Echo,
+
+Teklifimiz hala geçerli: 50.000$
+
+Tek yapman gereken 13 Mart'ta 
+firewall'ı 5 dakikalığına kapatmak.
+
+Biz "saldırı" yaparız, sen mağdur olursun.
+Rüzgar suçu bize atar, sen de onu kovarsın.
+
+Kazan-kazan.
+
+- M.K.
+
+=== ECHO'NIN CEVABI ===
+Anlaştık. Firewall 03:33'te kapalı olacak.
+Parayı Cayman hesabıma yolla.` },
+
+            { type: 'received', text: 'Gördün mü?', delay: 2000 },
+            { type: 'received', text: '13 Mart "saldırısı" sahteydi. Echo, DarkFM\'e sunucuyu SATTI.', delay: 3000 },
+            { type: 'received', text: 'Ben sistem yöneticisiydim. Ben gördüm her şeyi.', delay: 2500 },
+            
+            { type: 'evidence', title: '[KANIT #2] DJ RÜZGAR\'IN SON MESAJI', delay: 3500,
+              content: `=== ÖZEL MESAJ - 13.03.2013 02:30 ===
+Kimden: DJ_Rüzgar
+Kime: TechAdmin_Murat
+
+Murat kardeşim,
+
+Echo'nun DarkFM ile mailleşmelerini buldum.
+O bizi SATTI. Para karşılığı satmış hepimizi.
+
+Saat 03:00'te canlı yayına çıkacağım.
+5000 dinleyicinin önünde ifşa edeceğim.
+
+Eğer bana bir şey olursa...
+Sen devam ettir.
+
+Gerçek gün ışığına çıkmalı.
+
+- Rüzgar
+
+=== BU MESAJDAN 63 DAKİKA SONRA
+RÜZGAR SUNUCUDAN BANLANMIŞ VE 
+TÜM İZLERİ SİLİNMİŞ ===` },
+
+            { type: 'received', text: 'Rüzgar gerçeği öğrenmişti.', delay: 2500 },
+            { type: 'received', text: 'Echo onu susturdu. Önce banladı, sonra...', delay: 3000 },
+            { type: 'received', text: 'Rüzgar o gece kayboldu. "Depresyona girdi" dediler.', delay: 2500 },
+            { type: 'received', text: 'Ama gerçek çok daha karanlık.', delay: 2000 },
+
+            { type: 'evidence', title: '[KANIT #3] SUNUCU LOGLARI', delay: 3000,
+              content: `root@radioserver:/var/log# tail -f system.log
+
+[13/03/2013 03:32:45] INFO: DJ_Ruzgar connected
+[13/03/2013 03:32:50] INFO: Broadcast started - 1337 listeners
+[13/03/2013 03:32:55] WARN: Firewall disabled by Admin_Echo
+[13/03/2013 03:32:59] CRITICAL: /ban DJ_Ruzgar permanent (by Echo)
+[13/03/2013 03:33:00] CRITICAL: /delete_user DJ_Ruzgar (by Echo)
+[13/03/2013 03:33:01] CRITICAL: /wipe_database user_messages (by Echo)
+[13/03/2013 03:33:02] INFO: External connection from 185.220.*.* [DarkFM]
+[13/03/2013 03:33:03] COMMENT: "Good luck finding him" - Echo
+[13/03/2013 03:33:05] SYSTEM: 1337 users disconnected
+[13/03/2013 03:33:10] FATAL: Database integrity compromised` },
+
+            { type: 'received', text: 'Saldırı başlamadan önce Echo onu banlamış.', delay: 2500 },
+            { type: 'received', text: 'Tüm mesajlarını, tüm kayıtlarını silmiş.', delay: 2000 },
+            { type: 'received', text: 'Sanki hiç var olmamış gibi.', delay: 2000 },
+
+            { type: 'evidence', title: '[KANIT #4] NIGHTOWL\'A YAPILAN TEHDİTLER', delay: 3500,
+              content: `=== TELEGRAM CHAT - 14.06.2014 ===
+
+NightOwl: Echo, Rüzgar'a ne yaptın?
+NightOwl: Neden banladın onu?
+NightOwl: O senin arkadaşındı!
+
+Echo: Sus.
+Echo: Sus ve git.
+
+NightOwl: Ben gitmeyeceğim.
+NightOwl: Gerçeği herkese söyleyeceğim.
+
+Echo: O zaman senin de IP'ni yayınlarım.
+Echo: Ailenin adresini biliyorum.
+Echo: Adana, Seyhan, Ziyapaşa Bulvarı No:47
+
+NightOwl: ...
+
+Echo: Akıllı ol.
+Echo: Kapat radyoyu, git, unut.
+Echo: Yoksa...
+
+[NightOwl has left the chat]
+
+=== NIGHTOWL O GÜNDEN SONRA
+HİÇ GERİ DÖNMEDİ ===` },
+
+            { type: 'received', text: 'NightOwl da öğrendi gerçeği.', delay: 2500 },
+            { type: 'received', text: 'Echo onu tehdit etti. Ailesini tehdit etti.', delay: 2500 },
+            { type: 'received', text: 'NightOwl sessizce gitti. Başka seçeneği yoktu.', delay: 2500 },
+
+            { type: 'evidence', title: '[KANIT #5] FORUM HACK\'İ - ECHO\'NUN İŞİ', delay: 3500,
+              content: `=== TERMINAL GEÇMIŞI (ECHO'NUN BİLGİSAYARI) ===
+
+echo@laptop:~$ ssh root@forum.radyofm.com
+root@forum:~# mysql -u root -p
+mysql> SELECT * FROM users LIMIT 5;
+mysql> SELECT username,email,password FROM users;
+mysql> exit
+
+root@forum:~# mysqldump radyo_db > backup.sql
+root@forum:~# scp backup.sql onion@darkmarket:/sale/
+root@forum:~# echo "HackerGroup_31 was here" > index.html
+root@forum:~# rm -rf /var/log/mysql/*
+root@forum:~# echo "10,247 users - $75,000" > /tmp/sold.txt
+
+# Echo'nun notu:
+# Kimse anlamaz. Suçu hacklara atarlar.
+# 75K banka hesabıma yattı. Kumar borçlarını kapatır.
+
+root@forum:~# logout` },
+
+            { type: 'received', text: '2016 forum hack\'i...', delay: 2500 },
+            { type: 'received', text: 'Hacker yok. Echo kendi forumunu hackledi.', delay: 2500 },
+            { type: 'received', text: '10,247 kullanıcının bilgilerini dark web\'de SATTI.', delay: 3000 },
+            { type: 'received', text: '75,000 dolar kazandı.', delay: 2000 },
+            { type: 'received', text: 'Neden mi? Kumar borçları.', delay: 2500 },
+
+            { type: 'evidence', title: '[KANIT #6] ECHO = DARKFM ORTAĞI', delay: 3500,
+              content: `=== ŞİRKET TESCİL KAYDI ===
+
+Şirket Adı: DarkFM Media Ltd.
+Kuruluş Tarihi: 15 Ocak 2012
+Tescil No: 2012-TR-8734
+
+ORTAKLAR:
+1. Mehmet KOÇ (%60)
+   DarkFM CEO
+   
+2. Ekrem ÇELİK (%40)
+   Echo_Admin (Radyo FM 98.4 Sahibi)
+
+=== NOTLAR ===
+Ekrem Çelik, hem Radyo FM 98.4'ün
+hem de rakibi DarkFM'in sahibi.
+
+"Rekabet" tamamen SAHTE.
+Her iki taraftan da para kazanıyordu.` },
+
+            { type: 'received', text: 'Ve işte en büyük sır...', delay: 3000 },
+            { type: 'received', text: 'Echo, DarkFM\'in kurucu ortağıydı.', delay: 2500 },
+            { type: 'system', text: '🔥 ŞOK GERÇEK ORTAYA ÇIKTI', delay: 1500 },
+            { type: 'received', text: 'Tüm "savaş" sahteydi.', delay: 2500 },
+            { type: 'received', text: 'Her iki radyodan da para kazanıyordu.', delay: 2500 },
+            { type: 'received', text: 'Bizi aptal yerine koydu.', delay: 2000 },
+
+            { type: 'evidence', title: '[KANIT #7] PARANIN İZİ', delay: 3500,
+              content: `=== BANKA HESAP HAREKETLERİ ===
+Hesap Sahibi: Ekrem ÇELİK (Echo)
+
+GİRENLER:
+13.03.2013 - DarkFM Ltd. ......... +50,000$
+15.09.2016 - DarkWeb Sales ....... +75,000$
+2014-2017 - Reklam Gelirleri ... +280,000$
+TOPLAM GİREN ................... 405,000$
+
+ÇIKANLAR:
+Sunucu Ödemeleri ............... -35,000$
+BMW 5.20i (2014) .............. -120,000$
+Poker Borcu (Vegas) ............ -95,000$
+Online Casino .................. -85,000$
+Uyuşturucu (Kokain) ............ -45,000$
+Escort Hizmetleri .............. -30,000$
+TOPLAM ÇIKAN .................. -410,000$
+
+GÜNCEL BAKİYE: -5,000$ (BORÇLU)
+
+=== ECHO'NUN NOTU ===
+"Param bitti, sunucuları kapamak zorundayım"
+YALAN. Tüm parayı kumar ve uyuşturucuya yatırdı.` },
+
+            { type: 'received', text: '405,000 dolar.', delay: 2000 },
+            { type: 'received', text: 'Hepsini kumara, uyuşturucuya, lüks arabalara harcadı.', delay: 3000 },
+            { type: 'received', text: '"Param bitti" yalanıyla siteyi kapattı.', delay: 2500 },
+            { type: 'received', text: 'Gerçekte 5000$ borçluydu.', delay: 2000 },
+
+            { type: 'system', text: '⚠️ SON BOMBA GELİYOR...', delay: 2500 },
+            { type: 'received', text: 'Ve şimdi...', delay: 2000 },
+            { type: 'received', text: 'En büyük sırrı söyleyeceğim.', delay: 2500 },
+
+            { type: 'evidence', title: '[KANIT #8] DJ RÜZGAR HAYATTA!', delay: 3500,
+              content: `=== GİZLİ SUNUCU LOGLARI - 2025 ===
+
+[15.01.2025 03:33:00] UNKNOWN: Connection from TOR network
+[15.01.2025 03:33:05] UNKNOWN: Admin override detected
+[15.01.2025 03:33:10] UNKNOWN: Broadcast started (encrypted)
+[15.01.2025 03:33:15] UNKNOWN: "Ben hala buradayım"
+[15.01.2025 03:33:20] UNKNOWN: "Echo, seni bulacağım"
+[15.01.2025 03:33:25] UNKNOWN: Audio fingerprint analysis...
+[15.01.2025 03:33:30] MATCH: DJ_Ruzgar (99.7% confidence)
+[15.01.2025 03:33:35] UNKNOWN: Disconnected
+
+=== IP TRACİNG ===
+Origin: TOR Exit Node (Germany)
+VPN: ProtonVPN (Switzerland)  
+Final Trace: BLOCKED
+
+=== SES ANALİZİ ===
+Ses Tonu: DJ_Ruzgar ile %99.7 eşleşme
+Konuşma Tarzı: İdentik
+Kod Kelimeler: "98.4" "Frekans" "2032"
+
+SONUÇ: DJ RÜZGAR HALA HAYATTA VE
+2025'TEN BERİ GİZLİCE YAYIN YAPIYOR!` },
+
+            { type: 'received', text: 'DJ Rüzgar ölmedi.', delay: 2500 },
+            { type: 'received', text: 'O gece kayboldu ama öldürülmedi.', delay: 2500 },
+            { type: 'received', text: 'Saklandı. Bekledi. Planladı.', delay: 3000 },
+            { type: 'system', text: '🔴 RÜZGAR HALA HAYATTA!', delay: 1500 },
+            { type: 'received', text: 'Gece 03:33\'teki yayınları O yapıyor.', delay: 3000 },
+            { type: 'received', text: 'Şifreli bağlantıdan, kimliğini gizleyerek.', delay: 2500 },
+            { type: 'received', text: 'Geri döndü.', delay: 2000 },
+            { type: 'received', text: 'Ve intikam için bekliyor.', delay: 2500 },
+
+            { type: 'evidence', title: '[KANIT #9] İNTİKAM PLANI', delay: 3500,
+              content: `=== ŞIFRELI MESAJ (ÇÖZÜLMÜş) ===
+
+Gönderen: DJ_Ruzgar
+Tarih: 11.03.2025
+Konu: 11.03.2032
+
+Murat,
+
+7 yıl bekledim. 7 yıl hazırlandım.
+Echo beni sildiğini sanıyor.
+Ama ben hala buradayım.
+
+Her gece 03:33'te yayın yapıyorum.
+Echo'nun kulağına gitsin diye.
+Bilsin ki ben geri döndüm.
+
+11 Mart 2032.
+O gün her şey ortaya çıkacak.
+Kanıtlar, sesler, gerçekler...
+
+Echo kaçamaz.
+
+Sen de hazır ol.
+
+- Rüzgar` },
+
+            { type: 'received', text: '11 Mart 2032.', delay: 2500 },
+            { type: 'received', text: 'O gün Rüzgar geri dönecek.', delay: 2500 },
+            { type: 'received', text: 'Tüm gerçekler ortaya çıkacak.', delay: 2500 },
+            { type: 'received', text: 'Echo\'nun yaptıkları herkes tarafından bilinecek.', delay: 3000 },
+
+            { type: 'system', text: '⚠️ İFADE SONU', delay: 2000 },
+            { type: 'received', text: 'İşte tüm gerçek bu.', delay: 2500 },
+            { type: 'received', text: 'Echo bir hain. Bir yalancı.', delay: 2500 },
+            { type: 'received', text: 'Rüzgar hayatta ve geri gelecek.', delay: 2500 },
+            
+            { type: 'received', text: 'Ama... Daha fazlası var.', delay: 3000 },
+            { type: 'received', text: 'Kanıtları siteye gizledim. HTML, CSS, JavaScript kodlarına...', delay: 3500 },
+            { type: 'received', text: 'Tek başıma bulamam. Bana yardım lazım.', delay: 2500 },
+            { type: 'received', text: 'Bir hacker arkadaşım var. CodeBreaker diye biri.', delay: 2500 },
+            { type: 'received', text: 'O da gerçekleri arıyor. Seninle tanışmalı.', delay: 2500 },
+            
+            { type: 'system', text: '🔥 GERÇEK ORTAYA ÇIKTI', delay: 2000 },
+            { type: 'received', text: 'Artık sen de tanıksın.', delay: 2500 },
+            { type: 'received', text: 'Hazırsan, grup sohbetine katıl.', delay: 2500 },
+            { type: 'received', text: 'Birlikte tüm kanıtları bulacağız.', delay: 2000 },
+        ];
+
+        let currentIndex = 0;
+
+        function scrollToBottom() {
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+
+        function playSound() {
+            messageSound.currentTime = 0;
+            messageSound.play().catch(() => {});
+        }
+
+        function showTyping() {
+            typingIndicator.classList.add('active');
+            scrollToBottom();
+        }
+
+        function hideTyping() {
+            typingIndicator.classList.remove('active');
+        }
+
+        function addMessage(type, text, title = '', content = '') {
+            hideTyping();
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+
+            if (type === 'evidence') {
+                messageDiv.innerHTML = `
+                    <div class="evidence-header">${title}</div>
+                    <div class="evidence-content">${content}</div>
+                    <div class="message-time">${getCurrentTime()}</div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    ${text}
+                    <div class="message-time">${getCurrentTime()}</div>
+                `;
+            }
+
+            messagesContainer.appendChild(messageDiv);
+            scrollToBottom();
+            
+            if (type !== 'system') {
+                playSound();
+            }
+        }
+
+        function getCurrentTime() {
+            const now = new Date();
+            return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+        }
+
+        function processNextMessage() {
+            if (currentIndex >= messageQueue.length) {
+                // All messages sent, show continue button
+                setTimeout(() => {
+                    continueBtn.classList.add('show');
+                    
+                    // Save to localStorage
+                    localStorage.setItem('murat_testimony_read', 'true');
+                    localStorage.setItem('murat_conversation_date', new Date().toISOString());
+                    
+                    console.log('%c[MURAT]: Artık gerçeği biliyorsun.', 'color: #4a6b8a; font-size: 16px;');
+                    console.log('%c[RÜZGAR]: 11.03.2032 - İntikam günü.', 'color: #00ffff; font-size: 16px;');
+                }, 1000);
+                return;
+            }
+
+            const msg = messageQueue[currentIndex];
+            
+            // Show typing indicator for received messages
+            if (msg.type === 'received' || msg.type === 'evidence') {
+                showTyping();
+            }
+
+            setTimeout(() => {
+                if (msg.type === 'evidence') {
+                    addMessage(msg.type, '', msg.title, msg.content);
+                } else {
+                    addMessage(msg.type, msg.text);
+                }
+                
+                currentIndex++;
+                processNextMessage();
+            }, msg.delay);
+        }
+
+        // Start conversation when page loads
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                processNextMessage();
+            }, 1000);
+        });
+
+        // Prevent accidental navigation
+        window.addEventListener('beforeunload', (e) => {
+            if (currentIndex < messageQueue.length) {
+                e.preventDefault();
+                e.returnValue = 'Konuşma henüz bitmedi. Çıkmak istediğinize emin misiniz?';
+            }
+        });
+    </script>
+</body>
+</html>

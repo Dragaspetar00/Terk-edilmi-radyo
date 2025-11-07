@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>System Logs - 13 Mart 2013</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #0a0a0a;
+            color: #e8e6e3;
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+        }
+
+        .logs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #000;
+            border: 2px solid #00ff00;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .logs-header {
+            padding: 15px;
+            border-bottom: 1px solid #00ff00;
+            margin-bottom: 20px;
+        }
+
+        .logs-title {
+            color: #00ff00;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+
+        .logs-path {
+            color: #666;
+            font-size: 11px;
+        }
+
+        .log-section {
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 3px solid #4a6b8a;
+            background: rgba(74, 107, 138, 0.05);
+        }
+
+        .section-title {
+            color: #4a6b8a;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .log-line {
+            font-size: 11px;
+            padding: 4px 0;
+            line-height: 1.6;
+        }
+
+        .log-time {
+            color: #666;
+        }
+
+        .log-level-info {
+            color: #4a6b8a;
+        }
+
+        .log-level-warn {
+            color: orange;
+        }
+
+        .log-level-critical {
+            color: red;
+            font-weight: bold;
+        }
+
+        .log-level-fatal {
+            color: #ff0000;
+            font-weight: bold;
+            background: rgba(255, 0, 0, 0.1);
+            padding: 5px;
+            margin: 3px 0;
+        }
+
+        .log-comment {
+            color: #00ff00;
+            font-style: italic;
+            padding-left: 20px;
+        }
+
+        .evidence-highlight {
+            background: rgba(255, 255, 0, 0.1);
+            border: 1px dashed yellow;
+            padding: 10px;
+            margin: 10px 0;
+        }
+
+        .screenshot-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #00ff00, #00cc00);
+            color: #000;
+            padding: 15px 30px;
+            border: 2px solid #00ff00;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            z-index: 1000;
+            font-size: 14px;
+            box-shadow: 0 5px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .screenshot-btn:hover {
+            background: linear-gradient(135deg, #00cc00, #00ff00);
+            transform: translateY(-2px);
+        }
+
+        .flash-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            z-index: 10000;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .flash-effect.active {
+            animation: flash 0.5s;
+        }
+
+        @keyframes flash {
+            0%, 100% { opacity: 0; }
+            10%, 30% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+    <div class="flash-effect" id="flashEffect"></div>
+
+    <div class="logs-container">
+        <div class="logs-header">
+            <div class="logs-title">📋 SYSTEM LOGS - 13 MART 2013</div>
+            <div class="logs-path">/var/log/radio/system.log | Last Modified: 13.03.2013 03:34:12</div>
+        </div>
+
+        <div class="log-section">
+            <div class="section-title">🔥 FIREWALL DURUMU</div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:32:50]</span>
+                <span class="log-level-info">[INFO]</span>
+                DJ_Ruzgar connected to streaming server
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:32:52]</span>
+                <span class="log-level-info">[INFO]</span>
+                Broadcast started - 1337 listeners connected
+            </div>
+            
+            <div class="evidence-highlight">
+                <div class="log-line">
+                    <span class="log-time">[03:32:55]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    <span style="color: yellow;">Firewall manually disabled</span>
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:32:55]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    User: <span style="color: red;">Admin_Echo</span>
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:32:55]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    Reason: "<span style="color: #8b4513;">Maintenance</span>"
+                </div>
+                
+                <div class="log-comment">
+                    # Murat: Bu "bakım" planlanmamıştı. Echo firewall'u SALDIRI BAŞLAMADAN ÖNCE kapattı!
+                </div>
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:32:56]</span>
+                <span class="log-level-warn">[WARNING]</span>
+                All ports opened (80, 443, 8080, 3306, 22)
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:32:57]</span>
+                <span class="log-level-warn">[WARNING]</span>
+                External monitoring disabled
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="section-title">👤 KULLANICI YÖNETİMİ</div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:32:58]</span>
+                <span class="log-level-info">[INFO]</span>
+                DJ_Ruzgar: "Bu gece Echo hakkında gerçekleri-"
+            </div>
+            
+            <div class="evidence-highlight">
+                <div class="log-line">
+                    <span class="log-time">[03:32:59]</span>
+                    <span class="log-level-critical">[CRITICAL]</span>
+                    CMD: <span style="color: red;">/ban DJ_Ruzgar permanent</span>
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:32:59]</span>
+                    <span class="log-level-critical">[CRITICAL]</span>
+                    Executed by: <span style="color: red;">Admin_Echo</span>
+                </div>
+                
+                <div class="log-comment">
+                    # Murat: Rüzgar konuşmaya başladı ve Echo onu ANINDA banladı!
+                </div>
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:00]</span>
+                <span class="log-level-critical">[CRITICAL]</span>
+                CMD: /delete_user DJ_Ruzgar
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:01]</span>
+                <span class="log-level-critical">[CRITICAL]</span>
+                CMD: /wipe_database user_messages WHERE user_id=1337
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:02]</span>
+                <span class="log-level-info">[INFO]</span>
+                Admin comment: "<span style="color: #8b4513;">Good luck finding the truth</span>"
+            </div>
+            
+            <div class="log-comment">
+                # Murat: Echo Rüzgar'ın TÜM VERİLERİNİ sildi. Sanki hiç olmamış gibi.
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="section-title">🌐 NETWORK BAĞLANTILARI</div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:00]</span>
+                <span class="log-level-info">[INFO]</span>
+                High traffic detected from external sources
+            </div>
+            
+            <div class="evidence-highlight">
+                <div class="log-line">
+                    <span class="log-time">[03:33:02]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    Incoming connection: <span style="color: yellow;">185.220.101.47</span>
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:33:02]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    IP Lookup: <span style="color: red;">DarkFM Media Ltd.</span>
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:33:03]</span>
+                    <span class="log-level-warn">[WARNING]</span>
+                    Remote login: DarkFM_CEO
+                </div>
+                
+                <div class="log-line">
+                    <span class="log-time">[03:33:03]</span>
+                    <span class="log-level-info">[INFO]</span>
+                    Access granted by: <span style="color: red;">Admin_Echo</span>
+                </div>
+                
+                <div class="log-comment">
+                    # Murat: DarkFM "saldırısı" ECHO'NUN İZNİ İLE gerçekleşti!
+                </div>
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:05]</span>
+                <span class="log-level-critical">[CRITICAL]</span>
+                Mass disconnect initiated from admin panel
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:05]</span>
+                <span class="log-level-fatal">[FATAL]</span>
+                1337 users disconnected
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="section-title">💀 SYSTEM FAILURE</div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:10]</span>
+                <span class="log-level-fatal">[FATAL]</span>
+                Database integrity compromised
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:15]</span>
+                <span class="log-level-fatal">[FATAL]</span>
+                Emergency shutdown initiated
+            </div>
+            
+            <div class="log-line">
+                <span class="log-time">[03:33:20]</span>
+                <span class="log-level-info">[INFO]</span>
+                System offline
+            </div>
+        </div>
+
+        <div class="evidence-highlight" style="background: rgba(0, 255, 0, 0.05); border-color: #00ff00;">
+            <div style="color: #00ff00; font-weight: bold; margin-bottom: 10px;">
+                🔍 MURAT'IN ANALİZİ:
+            </div>
+            <div style="color: #0f0; font-size: 11px; line-height: 1.8;">
+                <strong>SALDIRI SAHTEYDİ - İŞTE KANITLAR:</strong><br><br>
+                
+                1️⃣ Echo firewall'u <span style="color: yellow;">03:32:55</span>'te kapattı<br>
+                2️⃣ "Saldırı" <span style="color: yellow;">03:33:00</span>'de başladı<br>
+                3️⃣ Rüzgar <span style="color: yellow;">03:32:59</span>'da (saldırıdan 1 saniye ÖNCE) banlandı<br>
+                4️⃣ DarkFM bağlantısına <span style="color: yellow;">Echo izin verdi</span><br>
+                5️⃣ Tüm kullanıcıları <span style="color: yellow;">admin panel'den</span> Echo kickledi<br><br>
+                
+                <strong style="color: red;">SONUÇ:</strong><br>
+                Bu bir saldırı değildi.<br>
+                Echo ile DarkFM önceden planladı.<br>
+                Rüzgar gerçeği ifşa edemedi.<br>
+                Her şey Echo'nun kontrolündeydi.
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px; color: #666; font-size: 11px;">
+            Log Path: /var/log/radio/system.log | Size: 47 KB | Hash: a3f7b9c2e1d8...
+        </div>
+    </div>
+
+    <button class="screenshot-btn" onclick="takeScreenshot()">
+        📸 Ekran Görüntüsü Al ve Paylaş
+    </button>
+
+    <script>
+     function takeScreenshot() {
+    const flash = document.getElementById('flashEffect');
+    flash.classList.add('active');
+    
+    // Get page info
+    const pageInfo = {
+        'kullanici_Ruzgar.html': {
+            title: 'Rüzgar\'ın Profili',
+            content: `[KULLANICI PROFİLİ - DJ_Ruzgar]
+
+Son Giriş: 13.03.2013 - 02:30:45
+Durum: [PERMANENTLY BANNED by Echo]
+
+=== RÜZGAR'IN SON MESAJI ===
+"Echo'nun DarkFM ile maillerini buldum.
+Bizi SATTI. Saat 03:00'te ifşa edeceğim."
+
+Ban: 03:32:59 (Saldırıdan 1 saniye ÖNCE)
+Echo onu konuşmadan susturdu.`
+        },
+        'arsiv-1357.html': {
+            title: '13 Mart Yayın Arşivi',
+            content: `[YAYIN ARŞİVİ #1357]
+Tarih: 13 Mart 2013
+
+[03:32:58] Rüzgar: "Echo hakkında gerçekleri-"
+[03:32:59] [BAĞLANTI KESİLDİ]
+[03:33:00] [DDoS ATTACK]
+
+Echo firewall'u 03:32:55'te kapattı.
+Saldırı SAHTE!`
+        },
+        'backup_2016_09.html': {
+            title: 'Forum Backup 2016',
+            content: `[ECHO'NUN TERMINAL GEÇMİŞİ]
+
+root@forum:~# mysqldump > backup.sql
+root@forum:~# scp backup.sql darkmarket:/sale/
+root@forum:~# echo "10,247 users - $75,000"
+
+Forum "hack'i" yok. Echo sattı!`
+        },
+        'system_logs_old.html': {
+            title: 'Sistem Logları',
+            content: `[SİSTEM LOGLARI - 13.03.2013]
+
+[03:32:55] Firewall disabled by Admin_Echo
+[03:32:59] /ban DJ_Ruzgar (by Echo)
+[03:33:02] DarkFM connection (by Echo)
+
+Saldırı Echo'nun izniyle oldu!`
+        }
+    };
+    
+    // Get current page filename
+    const filename = window.location.pathname.split('/').pop();
+    const info = pageInfo[filename];
+    
+    if (info) {
+        // Save to localStorage
+        localStorage.setItem(`screenshot_${filename}`, JSON.stringify(info));
+        
+        setTimeout(() => {
+            flash.classList.remove('active');
+            
+            // Show success message
+            alert('✅ Ekran görüntüsü alındı!\n\nBu pencere kapanacak.\nGrup sohbetinde "Paylaş" butonuna tıklayın.');
+            
+            // Close the window
+            window.close();
+        }, 500);
+    }
+}
+    </script>
+</body>
+</html>
